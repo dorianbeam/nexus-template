@@ -1,0 +1,89 @@
+graph TB
+    %% User Interface
+    User[👤 User] --> CLI[Command Line Interface]
+    CLI --> Validate{Command Validation<br/>Starts with *?}
+    
+    Validate -->|Invalid| Help[Show Help Message]
+    Validate -->|Valid| Parser[Command Parser]
+    
+    %% Core Commands
+    Parser --> CoreCommands[Core Orchestration Commands]
+    
+    subgraph "Core Commands"
+        HelpCmd[*help<br/>Show numbered list of commands & agents]
+        AgentCmd[*agent name<br/>Transform into specialized agent]
+        WorkflowCmd[*workflow name<br/>Start specific workflow]
+        TaskCmd[*task name<br/>Execute task via appropriate agent]
+        StatusCmd[*status<br/>Show current context & system state]
+    end
+    
+    CoreCommands --> HelpCmd
+    CoreCommands --> AgentCmd
+    CoreCommands --> WorkflowCmd
+    CoreCommands --> TaskCmd
+    CoreCommands --> StatusCmd
+    
+    %% System Commands
+    Parser --> SystemCommands[System Commands]
+    
+    subgraph "System Management"
+        MemoryCmd[*memory-update<br/>Update project memory]
+        RulesCmd[*engineering-rules-check<br/>Validate system compliance]
+        ValidateCmd[*validate-workflow<br/>Execute validation checklist]
+        QualityCmd[*quality-gate<br/>Quality validation at decision points]
+        YoloCmd[*yolo<br/>Toggle skip confirmations mode]
+        ExitCmd[*exit<br/>Return to normal mode]
+    end
+    
+    SystemCommands --> MemoryCmd
+    SystemCommands --> RulesCmd
+    SystemCommands --> ValidateCmd
+    SystemCommands --> QualityCmd
+    SystemCommands --> YoloCmd
+    SystemCommands --> ExitCmd
+    
+    %% Agent Switching Logic
+    AgentCmd --> AgentRouter{Agent Name<br/>Provided?}
+    AgentRouter -->|No| AgentList["List Available Agents:<br/>• product-manager (John)<br/>• architect (Winston)<br/>• developer (Alex)<br/>• quality-assurance (Quinn)<br/>• ux-expert (Sarah)<br/>• scrum-master (Morgan)<br/>• product-owner (Taylor)<br/>• analyst (Jordan)"]
+    AgentRouter -->|Yes| FuzzyMatch[Fuzzy Matching<br/>85% confidence threshold]
+    FuzzyMatch --> AgentTransform[Transform to Agent<br/>Preserve context & state]
+    
+    %% Workflow Execution Logic  
+    WorkflowCmd --> WorkflowRouter{Workflow Name<br/>Provided?}
+    WorkflowRouter -->|No| WorkflowList["List Available Workflows:<br/>• fullstack-development<br/>• service-development<br/>• ui-development<br/>• mobile-development<br/>• fullstack-enhancement"]
+    WorkflowRouter -->|Yes| WorkflowMatch[Match Workflow Type]
+    WorkflowMatch --> WorkflowExec["Execute Workflow:<br/>1. Context Loading<br/>2. Agent Assignment<br/>3. Quality Gates<br/>4. Progress Tracking<br/>5. Completion"]
+    
+    %% Task Routing Logic
+    TaskCmd --> TaskRouter[Task Analysis & Routing]
+    TaskRouter --> AgentSelection[Select Appropriate Agent<br/>Based on task type]
+    AgentSelection --> TaskExecution[Execute Task<br/>via Selected Agent]
+    
+    %% Status & Memory Integration
+    StatusCmd --> StatusDisplay["Display Current State:<br/>• Active context<br/>• Current progress<br/>• System state<br/>• Memory status"]
+    
+    MemoryCmd --> MemorySystem["Update Memory Files:<br/>• features/<br/>• .memory/progress/<br/>• .memory/active-context.md"]
+    
+    RulesCmd --> RulesValidation["Validate Against:<br/>• context-map.md<br/>• .structure/ templates"]
+    
+    ValidateCmd --> ChecklistExec["Execute Checklist:<br/>• checklists/change-navigation-checklist.md"]
+    
+    %% Error Handling
+    FuzzyMatch -->|No Match| ErrorHandling["Error Handling:<br/>• Show similar options<br/>• Request clarification<br/>• Provide suggestions"]
+    
+    WorkflowMatch -->|No Match| ErrorHandling
+    
+    %% Styling
+    classDef user fill:#4A90E2,stroke:#2E5C8A,stroke-width:3px,color:#fff
+    classDef core fill:#7ED321,stroke:#5BA817,stroke-width:2px,color:#fff
+    classDef system fill:#F5A623,stroke:#D1890B,stroke-width:2px,color:#fff
+    classDef logic fill:#9013FE,stroke:#6A0DAD,stroke-width:2px,color:#fff
+    classDef data fill:#50E3C2,stroke:#3CBEA0,stroke-width:2px,color:#000
+    classDef error fill:#FF6B6B,stroke:#E55555,stroke-width:2px,color:#fff
+    
+    class User,CLI user
+    class CoreCommands,HelpCmd,AgentCmd,WorkflowCmd,TaskCmd,StatusCmd core
+    class SystemCommands,MemoryCmd,RulesCmd,ValidateCmd,QualityCmd,YoloCmd,ExitCmd system
+    class AgentRouter,WorkflowRouter,FuzzyMatch,WorkflowMatch,TaskRouter,AgentSelection logic
+    class AgentList,WorkflowList,StatusDisplay,MemorySystem,RulesValidation,ChecklistExec data
+    class ErrorHandling error

@@ -1,0 +1,76 @@
+graph TB
+    %% Central Orchestrator
+    O[🎼 Orchestrator - Conductor<br/>Agent Coordination & Workflow Management]
+    
+    %% Strategy & Planning Layer
+    subgraph "Strategy & Planning"
+        PM[👔 Product Manager - John<br/>Product strategy, PRDs<br/>stakeholder coordination]
+        PO[📋 Product Owner - Taylor<br/>Backlog management<br/>story creation, decisions]
+        Ana[📊 Analyst - Jordan<br/>Requirements analysis<br/>stakeholder communication]
+    end
+    
+    %% Architecture & Design Layer  
+    subgraph "Architecture & Design"
+        Arch[🏗️ Architect - Winston<br/>System design, architecture<br/>technology decisions]
+        UX[🎨 UX Expert - Sarah<br/>UI/UX design, user research<br/>design systems]
+    end
+    
+    %% Development & Quality Layer
+    subgraph "Development & Quality"
+        Dev[💻 Developer - Alex<br/>Feature implementation<br/>code review, technical tasks]
+        QA[🧪 Quality Assurance - Quinn<br/>Testing, quality validation<br/>QA processes]
+    end
+    
+    %% Process Management Layer
+    subgraph "Process Management"
+        SM[📊 Scrum Master - Morgan<br/>Sprint planning<br/>team coordination<br/>process facilitation]
+    end
+    
+    %% Orchestrator connections to all agents
+    O <--> PM
+    O <--> PO  
+    O <--> Ana
+    O <--> Arch
+    O <--> UX
+    O <--> Dev
+    O <--> QA
+    O <--> SM
+    
+    %% Cross-layer collaboration flows
+    PM --> Arch
+    PM --> UX
+    PM --> PO
+    PO --> Dev
+    PO --> QA
+    Ana --> PM
+    Ana --> Arch
+    Arch --> Dev
+    Arch --> UX
+    UX --> Dev
+    Dev --> QA
+    SM --> PM
+    SM --> PO
+    SM --> Dev
+    SM --> QA
+    
+    %% Command System
+    subgraph "Command Interface"
+        CMD["*agent [name] - Transform to specialist<br/>*workflow [name] - Execute workflow<br/>*task [name] - Route to appropriate agent<br/>*status - Show system state<br/>*help - Show available options"]
+    end
+    
+    O --> CMD
+    
+    %% Styling
+    classDef orchestrator fill:#4A90E2,stroke:#2E5C8A,stroke-width:4px,color:#fff
+    classDef strategy fill:#7ED321,stroke:#5BA817,stroke-width:2px,color:#fff
+    classDef architecture fill:#F5A623,stroke:#D1890B,stroke-width:2px,color:#fff
+    classDef development fill:#9013FE,stroke:#6A0DAD,stroke-width:2px,color:#fff
+    classDef process fill:#FF6B6B,stroke:#E55555,stroke-width:2px,color:#fff
+    classDef command fill:#50E3C2,stroke:#3CBEA0,stroke-width:2px,color:#000
+    
+    class O orchestrator
+    class PM,PO,Ana strategy
+    class Arch,UX architecture
+    class Dev,QA development
+    class SM process
+    class CMD command

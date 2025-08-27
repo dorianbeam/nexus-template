@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:context7.com)",
+      "Bash(mcp list:*)",
+      "WebFetch(domain:github.com)",
+      "Bash(for cmd in \"help\" \"agent\" \"workflow\" \"task\" \"status\" \"generate-system\" \"menu-agents\" \"menu-workflows\")",
+      "Bash(do echo -n \"$cmd: \")",
+      "Bash(grep:*)",
+      "Bash(done)",
+      "Bash(dir:*)",
+      "Bash(python:*)",
+      "Bash(mkdir:*)",
+      "Bash(touch:*)",
+      "Bash(cp:*)",
+      "Bash(powershell:*)",
+      "Bash(find:*)",
+      "Bash(rm:*)",
+      "Bash(test:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git add:*)",
+      "Bash(git mv:*)",
+      "Bash(date:*)",
+      "Read(.claude/**)",
+      "Write(.claude/**)",
+      "Edit(.claude/**)"
+    ],
+    "deny": [],
+    "ask": [],
+    "additionalDirectories": []
+  }
+}

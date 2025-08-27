@@ -1,0 +1,38 @@
+graph TD
+    Brain["🧠 NEXUS MEMORY<br/>Never forgets anything"]
+    
+    %% Three Simple Memory Types
+    Brain --> Project["📁 PROJECT MEMORY<br/>The big picture"]
+    Brain --> Work["📂 CURRENT WORK<br/>What you're doing now"]
+    Brain --> Rules["📐 QUALITY RULES<br/>How to do things right"]
+    
+    %% Project Memory Details
+    Project --> What["📋 WHAT<br/>Project goals & scope"]
+    Project --> Why["🎯 WHY<br/>Business reasons & benefits"]
+    Project --> How["🏗️ HOW<br/>Technical architecture"]
+    
+    %% Current Work Details
+    Work --> Features["✨ FEATURES<br/>What you're building"]
+    Work --> Progress["📈 PROGRESS<br/>What's done & what's left"]
+    Work --> Context["🎯 FOCUS<br/>What you're working on right now"]
+    
+    %% Quality Rules Details
+    Rules --> Standards["📏 STANDARDS<br/>Code quality guidelines"]
+    Rules --> Checklists["✅ CHECKLISTS<br/>Things to validate"]
+    Rules --> Navigation["🗺️ NAVIGATION<br/>How to find everything"]
+    
+    %% Flow showing how memory works
+    You["👤 YOU"] --> Brain
+    Brain --> Agents["👥 ALL AGENTS<br/>Can access all memories"]
+    Agents --> SmartWork["🎯 SMART WORK<br/>Agents know exactly<br/>what to do"]
+    
+    %% Clean styling
+    classDef brain fill:#9013FE,stroke:#6A0DAD,stroke-width:4px,color:#fff,font-weight:bold
+    classDef memory fill:#7ED321,stroke:#5BA817,stroke-width:3px,color:#fff,font-weight:bold
+    classDef detail fill:#F0F8FF,stroke:#4A90E2,stroke-width:2px,color:#333
+    classDef flow fill:#50E3C2,stroke:#3CBEA0,stroke-width:2px,color:#333
+    
+    class Brain brain
+    class Project,Work,Rules memory
+    class What,Why,How,Features,Progress,Context,Standards,Checklists,Navigation detail
+    class You,Agents,SmartWork flow

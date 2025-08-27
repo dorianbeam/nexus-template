@@ -1,0 +1,109 @@
+graph TB
+    %% Human-Friendly Context Loading Flow
+    User[👤 You ask for help] --> Agent[🤖 AI Agent activates]
+    
+    Agent --> Magic[✨ Loading your context...<br/>Like an assistant reading your files]
+    
+    %% Level 1: Always Loaded (The Basics)
+    Magic --> Always[📚 Always Knows (3 seconds)]
+    
+    subgraph "The Basics - Always Ready"
+        B1[📋 What's this project about?<br/>Project goals & scope]
+        B2[🎯 Who are the users?<br/>Problems we're solving]  
+        B3[🗺️ How is everything organized?<br/>System map & navigation]
+    end
+    
+    Always --> B1
+    Always --> B2
+    Always --> B3
+    
+    %% Level 2: Smart Loading (Reading Related Files)
+    B1 --> Smart[🧠 Reads related files<br/>Like following footnotes]
+    B2 --> Smart
+    B3 --> Smart
+    
+    subgraph "Smart Context Reading"
+        S1[🏛️ Core Information<br/>Foundation & architecture details]
+        S2[🎼 Team & Workflows<br/>Who does what, how things work]
+        S3[💾 Current Work<br/>What's happening now]
+    end
+    
+    Smart --> S1
+    Smart --> S2  
+    Smart --> S3
+    
+    %% Level 3: Task-Specific (Just What's Needed)
+    S1 --> TaskSpecific[🎯 Gets task-specific info<br/>Only loads what you need]
+    S2 --> TaskSpecific
+    S3 --> TaskSpecific
+    
+    subgraph "Just What You Need"
+        T1[🤖 Agent Instructions<br/>How to be the right specialist]
+        T2[🔄 Workflow Steps<br/>How to do the work properly]
+        T3[💼 Your Active Work<br/>Current features & progress]
+    end
+    
+    TaskSpecific --> T1
+    TaskSpecific --> T2
+    TaskSpecific --> T3
+    
+    %% Perfect Memory System
+    T1 --> Perfect[🧠 Perfect Memory System<br/>Never forgets, always current]
+    T2 --> Perfect
+    T3 --> Perfect
+    
+    subgraph "Why It Never Forgets"
+        P1[🔍 Automatically checks<br/>Is this info still current?]
+        P2[🔧 Self-healing<br/>Updates stale information]
+        P3[🔗 Smart connections<br/>All references stay working]
+    end
+    
+    Perfect --> P1
+    P1 --> P2
+    P2 --> P3
+    
+    %% The Result
+    P3 --> Result[🎉 Ready to help!<br/>With perfect context]
+    
+    subgraph "What This Means for You"
+        R1[⚡ Fast response<br/>No waiting for file reading]
+        R2[🎯 Relevant help<br/>Knows exactly what you're working on]
+        R3[🔄 Seamless handoffs<br/>Context preserved between agents]
+        R4[💡 Smart suggestions<br/>Understands your project context]
+    end
+    
+    Result --> R1
+    Result --> R2
+    Result --> R3
+    Result --> R4
+    
+    %% Speed Indicators
+    Always -.->|3 seconds| Speed[⏱️ Loading Speed]
+    Smart -.->|5 seconds total| Speed
+    TaskSpecific -.->|Only when needed| Speed
+    
+    %% Simple Performance Box
+    subgraph "Speed Promise"
+        SP1[⚡ Core context: 3 seconds<br/>Fast enough to feel instant]
+        SP2[📚 Full context: 5 seconds<br/>Everything you need, ready to go]
+        SP3[🎯 Smart loading<br/>Only gets what's needed for your task]
+    end
+    
+    Speed --> SP1
+    Speed --> SP2
+    Speed --> SP3
+    
+    %% Styling - Simple & Clear
+    classDef user fill:#E8F4F8,stroke:#2E86C1,stroke-width:3px,color:#1B4F72
+    classDef loading fill:#E8F8F5,stroke:#27AE60,stroke-width:2px,color:#196F3D
+    classDef smart fill:#FDF2E9,stroke:#E67E22,stroke-width:2px,color:#A04000
+    classDef task fill:#F4ECF7,stroke:#8E44AD,stroke-width:2px,color:#4A235A
+    classDef memory fill:#FADBD8,stroke:#E74C3C,stroke-width:2px,color:#922B21
+    classDef result fill:#EBF5FB,stroke:#3498DB,stroke-width:2px,color:#1B4F72
+    
+    class User,Agent user
+    class Magic,Always,B1,B2,B3 loading
+    class Smart,S1,S2,S3 smart
+    class TaskSpecific,T1,T2,T3 task
+    class Perfect,P1,P2,P3 memory
+    class Result,R1,R2,R3,R4,Speed,SP1,SP2,SP3 result

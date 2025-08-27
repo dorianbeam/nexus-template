@@ -1,0 +1,43 @@
+flowchart TD
+    %% Super Simple Flow
+    You["👤 YOU<br/>Ask for something"]
+    
+    You --> Orchestrator["🎼 ORCHESTRATOR<br/>Understands what you want"]
+    
+    Orchestrator --> Decision{"What's needed?"}
+    
+    Decision -->|"Need to learn something"| Explainer["🎓 EXPLAINER<br/>Teaches & explains<br/>(That's me!)"]
+    Decision -->|"Need to build something"| Builder["⚙️ BUILDING TEAM<br/>Architects, Developers, UX, QA"]
+    Decision -->|"Need to plan something"| Planner["📋 PLANNING TEAM<br/>Product Managers, Analysts"]
+    Decision -->|"Need to coordinate"| Coordinator["📊 PROCESS TEAM<br/>Scrum Master"]
+    
+    %% All teams use memory
+    Memory["🧠 SHARED MEMORY<br/>Everyone knows everything"]
+    
+    Explainer -.-> Memory
+    Builder -.-> Memory
+    Planner -.-> Memory
+    Coordinator -.-> Memory
+    
+    %% Results flow back
+    Explainer --> Result["✨ RESULT<br/>You get exactly<br/>what you asked for"]
+    Builder --> Result
+    Planner --> Result
+    Coordinator --> Result
+    
+    Result --> You
+    
+    %% Super clean styling
+    classDef you fill:#BD10E0,stroke:#9013FE,stroke-width:4px,color:#fff,font-weight:bold
+    classDef orchestrator fill:#4A90E2,stroke:#2E5C8A,stroke-width:4px,color:#fff,font-weight:bold
+    classDef decision fill:#F5A623,stroke:#D1890B,stroke-width:3px,color:#fff,font-weight:bold
+    classDef team fill:#7ED321,stroke:#5BA817,stroke-width:2px,color:#fff
+    classDef memory fill:#9013FE,stroke:#6A0DAD,stroke-width:3px,color:#fff,font-weight:bold
+    classDef result fill:#32CD32,stroke:#228B22,stroke-width:4px,color:#fff,font-weight:bold
+    
+    class You you
+    class Orchestrator orchestrator
+    class Decision decision
+    class Explainer,Builder,Planner,Coordinator team
+    class Memory memory
+    class Result result

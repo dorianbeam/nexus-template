@@ -1,0 +1,61 @@
+graph TD
+    User[User] --> Orchestrator[🎼 Orchestrator<br/>Conductor]
+    
+    Orchestrator --> Agents[Specialized Agents]
+    Orchestrator --> Workflows[Workflows]
+    Orchestrator --> Context[Context Management]
+    Orchestrator --> Rules[Engineering Rules]
+    
+    %% Specialized Agents
+    Agents --> PM[👔 Product Manager<br/>John]
+    Agents --> Arch[🏗️ Architect<br/>Winston]
+    Agents --> Dev[💻 Developer<br/>Alex]
+    Agents --> QA[🧪 Quality Assurance<br/>Quinn]
+    Agents --> UX[🎨 UX Expert<br/>Sarah]
+    Agents --> SM[📊 Scrum Master<br/>Morgan]
+    Agents --> PO[📋 Product Owner<br/>Taylor]
+    Agents --> Ana[📊 Analyst<br/>Jordan]
+    
+    %% Workflows
+    Workflows --> FSG[Fullstack Development<br/>Greenfield]
+    Workflows --> SG[Service Development<br/>Greenfield]
+    Workflows --> UIG[UI Development<br/>Greenfield]
+    Workflows --> MG[Mobile Development<br/>Greenfield]
+    Workflows --> FSE[Fullstack Enhancement<br/>Brownfield]
+    
+    %% Context Management
+    Context --> Memory[.memory/]
+    Context --> Features[.memory/features/]
+    Context --> Progress[.memory/progress/]
+    
+    Memory --> ProjectBrief[project-brief.md]
+    Memory --> ProductContext[product-context.md]
+    Memory --> SystemArch[system-architecture.md]
+    Memory --> TechStack[tech-stack.md]
+    Memory --> DevWorkflow[development-workflow.md]
+    Memory --> KeyLearnings[key-learnings.md]
+    
+    Features --> PRD[prd.md]
+    Features --> ProgFile[progress.md]
+    Features --> ActiveContext[active-context.md]
+    Features --> TestResults[test-results.md]
+    
+    %% Engineering Rules
+    Rules --> ContextMap[context-map.md]
+    Rules --> MemoryRules[memory-rules.md]
+    Rules --> Checklists[Checklists]
+    
+    Checklists --> ChangeNav[change-navigation-checklist.md]
+    
+    %% Styling
+    classDef orchestrator fill:#4A90E2,stroke:#2E5C8A,stroke-width:3px,color:#fff
+    classDef agent fill:#7ED321,stroke:#5BA817,stroke-width:2px,color:#fff
+    classDef workflow fill:#F5A623,stroke:#D1890B,stroke-width:2px,color:#fff
+    classDef context fill:#9013FE,stroke:#6A0DAD,stroke-width:2px,color:#fff
+    classDef rules fill:#FF6B6B,stroke:#E55555,stroke-width:2px,color:#fff
+    
+    class Orchestrator orchestrator
+    class PM,Arch,Dev,QA,UX,SM,PO,Ana agent
+    class FSG,SG,UIG,MG,FSE workflow
+    class Context,Memory,Features,Progress,ProjectBrief,ProductContext,SystemArch,TechStack,DevWorkflow,KeyLearnings,PRD,ProgFile,ActiveContext,TestResults context
+    class Rules,ContextMap,MemoryRules,Checklists,ChangeNav rules

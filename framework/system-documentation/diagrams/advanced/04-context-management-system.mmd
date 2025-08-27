@@ -1,0 +1,101 @@
+graph LR
+    %% Context Entry Points
+    User[User Context] --> O[🎼 Orchestrator<br/>Context Coordinator]
+    Agent[Agent Actions] --> O
+    Workflow[Workflow Execution] --> O
+    
+    %% Context Detection & Management
+    O --> Detection{Context Detection}
+    Detection -->|Auto-detect| FeatureContext[Active Feature Context]
+    Detection -->|Prompt user| ContextPrompt[Request Feature Context]
+    ContextPrompt --> FeatureContext
+    
+    %% Top-Level Context (Always Available)
+    O --> TopLevel[Top-Level Context<br/>.memory/]
+    
+    subgraph "Foundation Context"
+        TL1[📄 project-brief.md<br/>Project scope & requirements]
+        TL2[🎯 product-context.md<br/>Problems & user experience goals]  
+        TL3[🏗️ system-architecture.md<br/>Technical architecture & relationships]
+        TL4[⚙️ tech-stack.md<br/>Technologies, frameworks, dependencies]
+        TL5[🔄 development-workflow.md<br/>Cross-repository processes]
+        TL6[💡 key-learnings.md<br/>Guidelines & lessons learned]
+    end
+    
+    TopLevel --> TL1
+    TopLevel --> TL2
+    TopLevel --> TL3
+    TopLevel --> TL4
+    TopLevel --> TL5
+    TopLevel --> TL6
+    
+    %% Feature-Specific Context
+    FeatureContext --> FeatureFiles[Feature Context<br/>.memory/features/active-feature/]
+    
+    subgraph "Feature-Specific Files"
+        F1[📋 prd.md<br/>Master requirements<br/>CONSISTENT FORMAT]
+        F2[📊 progress.md<br/>Implementation tracking<br/>CONSISTENT FORMAT]
+        F3[🎯 active-context.md<br/>Current work focus & codebase<br/>READ/WRITE]
+        F4[🧪 test-results.md<br/>Test results across repos<br/>CONSISTENT FORMAT]
+    end
+    
+    FeatureFiles --> F1
+    FeatureFiles --> F2
+    FeatureFiles --> F3
+    FeatureFiles --> F4
+    
+    %% Context Update Triggers
+    O --> Triggers[Context Update Triggers]
+    
+    subgraph "Update Scenarios"
+        T1[⚡ Workflow Initiation<br/>→ Update active-context.md<br/>Workflow started, agents assigned]
+        T2[🔄 Agent Handoff<br/>→ Update active-context.md<br/>Context transfer, next agent prep]
+        T3[✅ Workflow Completion<br/>→ Update progress.md<br/>Deliverables, lessons learned]
+    end
+    
+    Triggers --> T1
+    Triggers --> T2
+    Triggers --> T3
+    
+    %% Engineering Rules Integration
+    O --> Rules[Structure Templates<br/>.structure/]
+    
+    subgraph "Governance"
+        R1[📊 context-map.md<br/>Context access patterns]
+        R2[💾 memory-rules.md<br/>Memory management rules]
+    end
+    
+    Rules --> R1
+    Rules --> R2
+    
+    %% Memory Integration Points
+    F3 -.->|Updates during| T1
+    F3 -.->|Updates during| T2  
+    F2 -.->|Updates during| T3
+    
+    %% Access Patterns
+    TL1 -.->|Read Access| Agent
+    TL2 -.->|Read Access| Agent
+    TL3 -.->|Read Access| Agent
+    TL4 -.->|Read Access| Agent
+    TL5 -.->|Read Access| Agent
+    TL6 -.->|Read Access| Agent
+    F1 -.->|Read Access| Agent
+    F2 -.->|Read/Write| Agent
+    F3 -.->|Read/Write| Agent
+    F4 -.->|Read Access| Agent
+    
+    %% Styling
+    classDef orchestrator fill:#4A90E2,stroke:#2E5C8A,stroke-width:3px,color:#fff
+    classDef topLevel fill:#7ED321,stroke:#5BA817,stroke-width:2px,color:#fff
+    classDef feature fill:#F5A623,stroke:#D1890B,stroke-width:2px,color:#fff
+    classDef trigger fill:#9013FE,stroke:#6A0DAD,stroke-width:2px,color:#fff
+    classDef rules fill:#FF6B6B,stroke:#E55555,stroke-width:2px,color:#fff
+    classDef decision fill:#50E3C2,stroke:#3CBEA0,stroke-width:2px,color:#000
+    
+    class O orchestrator
+    class TopLevel,TL1,TL2,TL3,TL4,TL5,TL6 topLevel
+    class FeatureContext,FeatureFiles,F1,F2,F3,F4 feature
+    class Triggers,T1,T2,T3 trigger
+    class Rules,R1,R2 rules
+    class Detection,ContextPrompt decision

@@ -1,0 +1,131 @@
+graph TB
+    %% User/Agent Entry Points
+    User[👤 User Request] --> AgentActivation[🎼 Agent Activation]
+    AgentTransform[*agent transform] --> AgentActivation
+    WorkflowInit[*workflow execution] --> AgentActivation
+    TaskRoute[*task routing] --> AgentActivation
+    
+    %% Context Loading System
+    AgentActivation --> ContextLoader[🧠 Context Loading System<br/>Intelligent Multi-Level Loading]
+    
+    %% LEVEL 1: Essential Foundation (Always Loaded <3 seconds)
+    ContextLoader --> EssentialFoundation[🏗️ LEVEL 1: Essential Foundation<br/>Always Loaded - Priority CRITICAL]
+    
+    subgraph "Essential Foundation Context (<3 seconds)"
+        EF1[📍 AI-NAVIGATION-INDEX.md<br/>Master system navigation<br/>Foundation context chain entry point]
+        EF2[📋 CURRENT-project-brief-USE-2025-08-21.md<br/>Project scope & requirements<br/>Foundation understanding]
+        EF3[🎯 CURRENT-product-context-USE-2025-08-21.md<br/>Business context & objectives<br/>User problems & goals]
+        EF4[🗺️ context-map.md<br/>System navigation structure<br/>Complete system architecture]
+    end
+    
+    EssentialFoundation --> EF1
+    EssentialFoundation --> EF2  
+    EssentialFoundation --> EF3
+    EssentialFoundation --> EF4
+    
+    %% LEVEL 2: Prerequisite Context Chains (Dynamic - Based on Navigation)
+    EF1 --> PrerequisiteChains[📋 LEVEL 2: Prerequisite Context Chains<br/>Intelligent Reference Following]
+    
+    subgraph "Domain Context Navigation"
+        DC1[🏛️ CORE-CONTEXT.md<br/>Project foundation and architecture<br/>Prerequisites: project-brief, product-context]
+        DC2[🎼 OPERATIONS-CONTEXT.md<br/>Agents, workflows, quality standards<br/>Prerequisites: navigation-index, core-context]
+        DC3[💾 WORKSPACE-CONTEXT.md<br/>Active work and system memory<br/>Prerequisites: project foundation chain]
+    end
+    
+    PrerequisiteChains --> DC1
+    PrerequisiteChains --> DC2
+    PrerequisiteChains --> DC3
+    
+    %% LEVEL 3: Specialized Context (On-Demand - Task Specific)
+    DC1 --> SpecializedContext[🎯 LEVEL 3: Specialized Context<br/>Just-in-Time Loading]
+    DC2 --> SpecializedContext
+    DC3 --> SpecializedContext
+    
+    subgraph "Agent-Specific Context"
+        AC1[🤖 Agent CONTEXT.md<br/>agents/category/CONTEXT.md<br/>Agent capabilities and coordination]
+        AC2[🔄 Workflow CONTEXT.md<br/>workflows/category/CONTEXT.md<br/>Workflow execution patterns]
+        AC3[⚡ Task Context<br/>tasks/category/files.md<br/>Task-specific execution context]
+    end
+    
+    SpecializedContext --> AC1
+    SpecializedContext --> AC2
+    SpecializedContext --> AC3
+    
+    %% LEVEL 4: Active Work Context (User/Task Dependent)
+    SpecializedContext --> ActiveWorkContext[💼 LEVEL 4: Active Work Context<br/>User Intent & Current State]
+    
+    subgraph "Active Development Context"
+        AWC1[🚀 Feature Context<br/>workspace/features/active/feature/<br/>prd.md, active-context.md, progress.md]
+        AWC2[💾 Repository Context<br/>workspace/repositories/repo/<br/>Repository-specific memory and rules]
+        AWC3[📊 System Memory<br/>workspace/memory/system/<br/>Architecture, tech-stack, learnings]
+    end
+    
+    ActiveWorkContext --> AWC1
+    ActiveWorkContext --> AWC2
+    ActiveWorkContext --> AWC3
+    
+    %% Context Currency & Validation System
+    AWC1 --> ContextCurrency[🔄 Context Currency System<br/>Self-Healing & Validation]
+    AWC2 --> ContextCurrency
+    AWC3 --> ContextCurrency
+    
+    subgraph "Context Validation & Maintenance"
+        CV1[🔍 Automatic Validation<br/>Timestamp checking<br/>Content consistency validation]
+        CV2[🔧 Self-Healing Updates<br/>Stale context detection<br/>Automatic refresh triggers]
+        CV3[🔗 Reference Integrity<br/>Navigation path validation<br/>Cross-reference consistency]
+        CV4[📈 Context Currency<br/>File modification tracking<br/>Prerequisite chain validation]
+    end
+    
+    ContextCurrency --> CV1
+    CV1 --> CV2
+    CV2 --> CV3
+    CV3 --> CV4
+    
+    %% Agent Context Integration
+    CV4 --> AgentMemory[🧠 Agent Working Memory<br/>Context-Rich Agent State]
+    
+    subgraph "Agent Integration"
+        AI1[🎯 Task-Focused Context<br/>Only relevant context for current task<br/>Minimized cognitive load]
+        AI2[🔄 Context Handoff<br/>Perfect context preservation<br/>During agent switches]
+        AI3[📝 Context Updates<br/>Agent actions update context<br/>Continuous memory maintenance]
+    end
+    
+    AgentMemory --> AI1
+    AgentMemory --> AI2
+    AgentMemory --> AI3
+    
+    %% Loading Performance Metrics
+    EssentialFoundation -.->|<3 seconds| LoadingMetrics[⚡ Performance Targets]
+    PrerequisiteChains -.->|<5 seconds total| LoadingMetrics
+    SpecializedContext -.->|On-demand| LoadingMetrics
+    ActiveWorkContext -.->|Context-aware| LoadingMetrics
+    
+    subgraph "Performance Standards"
+        PM1[🏃 Essential Foundation: <3 seconds<br/>Critical for any agent operation]
+        PM2[📋 Prerequisite Chains: <5 seconds total<br/>Intelligent cascading references]
+        PM3[🎯 Specialized Context: On-demand<br/>Load only when needed for task]
+        PM4[💾 Memory Efficiency: <64KB context<br/>Optimized for agent performance]
+    end
+    
+    LoadingMetrics --> PM1
+    LoadingMetrics --> PM2
+    LoadingMetrics --> PM3
+    LoadingMetrics --> PM4
+    
+    %% Styling
+    classDef foundation fill:#4A90E2,stroke:#2E5C8A,stroke-width:3px,color:#fff
+    classDef prerequisite fill:#7ED321,stroke:#5BA817,stroke-width:2px,color:#fff
+    classDef specialized fill:#F5A623,stroke:#D1890B,stroke-width:2px,color:#fff
+    classDef active fill:#9013FE,stroke:#6A0DAD,stroke-width:2px,color:#fff
+    classDef currency fill:#FF6B6B,stroke:#E55555,stroke-width:2px,color:#fff
+    classDef performance fill:#50E3C2,stroke:#3CBEA0,stroke-width:2px,color:#000
+    classDef system fill:#8E44AD,stroke:#6C3483,stroke-width:2px,color:#fff
+    
+    class User,AgentActivation,ContextLoader system
+    class EssentialFoundation,EF1,EF2,EF3,EF4 foundation
+    class PrerequisiteChains,DC1,DC2,DC3 prerequisite
+    class SpecializedContext,AC1,AC2,AC3 specialized
+    class ActiveWorkContext,AWC1,AWC2,AWC3 active
+    class ContextCurrency,CV1,CV2,CV3,CV4 currency
+    class LoadingMetrics,PM1,PM2,PM3,PM4 performance
+    class AgentMemory,AI1,AI2,AI3 system

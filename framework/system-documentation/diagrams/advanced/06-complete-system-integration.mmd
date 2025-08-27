@@ -1,0 +1,133 @@
+graph TB
+    %% Top Level
+    User[👤 User]
+    User --> Interface[🖥️ Command Interface<br/>* prefixed commands]
+    
+    Interface --> Orchestrator[🎼 Orchestrator - Conductor<br/>System Coordination Hub]
+    
+    %% Three Main Pillars
+    Orchestrator --> Agents[🤖 Agent Ecosystem]
+    Orchestrator --> Workflows[🔄 Workflow Engine] 
+    Orchestrator --> Context[🧠 Context System]
+    
+    %% Agent Ecosystem Detail
+    subgraph "🤖 Specialized Agents"
+        direction TB
+        Strategy[Strategy Layer<br/>👔 Product Manager<br/>📋 Product Owner<br/>📊 Analyst]
+        
+        Architecture[Architecture Layer<br/>🏗️ Architect<br/>🎨 UX Expert]
+        
+        Development[Development Layer<br/>💻 Developer<br/>🧪 Quality Assurance]
+        
+        Process[Process Layer<br/>📊 Scrum Master]
+    end
+    
+    Agents --> Strategy
+    Agents --> Architecture  
+    Agents --> Development
+    Agents --> Process
+    
+    %% Workflow Engine Detail
+    subgraph "🔄 Workflow Types"
+        direction TB
+        Greenfield[🚀 Greenfield<br/>New Development<br/>• Fullstack<br/>• Service<br/>• UI<br/>• Mobile]
+        
+        Brownfield[🔧 Brownfield<br/>Enhancement<br/>• Fullstack Enhancement]
+    end
+    
+    Workflows --> Greenfield
+    Workflows --> Brownfield
+    
+    %% Context System Detail
+    subgraph "🧠 Memory & Context"
+        direction TB
+        Foundation[📁 Foundation Context<br/>project-brief.md<br/>product-context.md<br/>system-architecture.md<br/>tech-stack.md<br/>development-workflow.md<br/>key-learnings.md]
+        
+        FeatureCtx[📂 Feature Context<br/>prd.md<br/>progress.md<br/>active-context.md<br/>test-results.md]
+        
+        Rules[📐 Engineering Rules<br/>context-map.md<br/>memory-rules.md]
+        
+        Checklists[📋 Validation<br/>change-navigation-checklist.md]
+    end
+    
+    Context --> Foundation
+    Context --> FeatureCtx
+    Context --> Rules
+    Context --> Checklists
+    
+    %% Cross-System Integration
+    Strategy -.-> Foundation
+    Strategy -.-> FeatureCtx
+    Architecture -.-> Foundation
+    Architecture -.-> FeatureCtx
+    Development -.-> FeatureCtx
+    Development -.-> Rules
+    Process -.-> Rules
+    Process -.-> Checklists
+    
+    Greenfield -.-> Strategy
+    Greenfield -.-> Architecture
+    Greenfield -.-> Development
+    Brownfield -.-> Development
+    Brownfield -.-> Process
+    
+    %% Quality Gates
+    subgraph "⚡ Quality & Validation"
+        direction LR
+        QG1[Quality Gates<br/>Workflow Checkpoints]
+        QG2[Context Updates<br/>Memory Management] 
+        QG3[Rule Compliance<br/>Engineering Standards]
+    end
+    
+    Orchestrator --> QG1
+    Orchestrator --> QG2
+    Orchestrator --> QG3
+    
+    QG1 -.-> Checklists
+    QG2 -.-> FeatureCtx
+    QG3 -.-> Rules
+    
+    %% Command Flow
+    subgraph "🎯 Core Commands"
+        direction LR
+        Cmd1[*agent - Switch agents]
+        Cmd2[*workflow - Execute workflows]
+        Cmd3[*task - Route tasks]
+        Cmd4[*status - System state]
+        Cmd5[*help - Show options]
+    end
+    
+    Interface --> Cmd1
+    Interface --> Cmd2
+    Interface --> Cmd3
+    Interface --> Cmd4
+    Interface --> Cmd5
+    
+    Cmd1 --> Agents
+    Cmd2 --> Workflows
+    Cmd3 --> Agents
+    Cmd4 --> Context
+    
+    %% System State
+    SystemState[📊 System State<br/>Active Feature<br/>Current Agent<br/>Workflow Progress<br/>Memory Status]
+    
+    Orchestrator --> SystemState
+    SystemState -.-> Foundation
+    SystemState -.-> FeatureCtx
+    
+    %% Styling
+    classDef orchestrator fill:#4A90E2,stroke:#2E5C8A,stroke-width:4px,color:#fff
+    classDef agents fill:#7ED321,stroke:#5BA817,stroke-width:2px,color:#fff
+    classDef workflows fill:#F5A623,stroke:#D1890B,stroke-width:2px,color:#fff
+    classDef context fill:#9013FE,stroke:#6A0DAD,stroke-width:2px,color:#fff
+    classDef quality fill:#FF6B6B,stroke:#E55555,stroke-width:2px,color:#fff
+    classDef commands fill:#50E3C2,stroke:#3CBEA0,stroke-width:2px,color:#000
+    classDef state fill:#BD10E0,stroke:#9013FE,stroke-width:2px,color:#fff
+    
+    class Orchestrator orchestrator
+    class Agents,Strategy,Architecture,Development,Process agents
+    class Workflows,Greenfield,Brownfield workflows
+    class Context,Foundation,FeatureCtx,Rules,Checklists context
+    class QG1,QG2,QG3 quality
+    class Interface,Cmd1,Cmd2,Cmd3,Cmd4,Cmd5 commands
+    class SystemState state

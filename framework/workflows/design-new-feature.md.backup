@@ -1,0 +1,838 @@
+# Feature Creation Workflow
+
+## Critical Execution Notice
+
+This workflow orchestrates multiple agents through systematic feature planning and workspace creation. Each step integrates with Nexus's hierarchical engineering rules and includes quality gates with PASS/CONCERNS/FAIL/WAIVED validation. Uses framework/templates/ for all artifact generation.
+
+---
+
+## Workflow Definition
+
+```yaml
+workflow:
+  id: design-new-feature
+  name: Interactive Feature Design & Workspace Creation
+  description: >-
+    Agent workflow for systematic feature planning, architecture design, and organized workspace creation.
+    Guides users through comprehensive feature development planning with quality gates and template-based
+    file generation using framework/templates/ for consistency and professional organization.
+  type: meta
+  project_types:
+    - feature-development
+    - system-enhancement
+    - capability-addition
+    - workflow-creation
+    - template-driven-development
+  complexity: medium
+  target_system: meta
+
+context:
+  situation: 'User wants to build or create a new feature and needs systematic guidance through planning, architecture, and workspace setup'
+  assumptions:
+    - 'User has basic understanding of their feature requirements'
+    - 'Framework templates are available for consistent file generation'
+    - 'Workspace structure supports organized feature development'
+    - 'Quality gates and engineering rules should be applied'
+    - 'Integrated tasks available for automation'
+  success_criteria:
+    - 'Clean, organized feature workspace created using framework/templates/'
+    - 'Comprehensive PRD with problem definition and technical approach'
+    - 'Progress tracking and quality gates properly configured'
+    - 'Feature validation checklist generated automatically'
+    - 'Project milestone recorded in memory system'
+    - 'Active context maintained throughout workflow'
+    - 'All artifacts follow Nexus template patterns and engineering rules'
+  
+  required_tasks:
+    - framework/tasks/create-feature-checklist.md
+    - framework/tasks/update-project-milestone.md
+    - framework/tasks/update-active-context.md
+
+# WORKFLOW CONTEXT ORCHESTRATION (Based on context-map.md)
+workflow_context_orchestration:
+  workflow_startup_context:
+    context_initialization:
+      location: 'workspace/features/active/{feature-name}/active-context.md'
+      content: |
+        ## Workflow Started: Feature Design & Creation - {timestamp}
+        **Workflow Type**: meta
+        **Target System**: meta
+        **Success Criteria**: Organized feature workspace, comprehensive planning, quality gates
+        **Agents Involved**: orchestrator, product-manager, architect
+        **Engineering Rules**: framework/engineeringrules/core-foundation/memory-system.md, framework/engineeringrules/core-foundation/documentation-standards.md, framework/engineeringrules/system-operations/template-management.md
+
+  step_context_management:
+    during_step_context_updates:
+      - trigger: 'step_progress_milestones'
+        location: 'workspace/features/active/{feature-name}/active-context.md'
+        content: 'Feature planning progress, user input collection, workspace creation status'
+
+# VALIDATION ORCHESTRATION (Nexus-Style Quality Gates)
+validation_orchestration:
+  workflow_quality_gates:
+    - step: 'feature_definition_validation'
+      agent: 'product-manager'
+      uses: 'operations/checklists/quality-gate.md'
+      trigger: 'after_feature_definition'
+
+    - step: 'technical_planning_validation'
+      agent: 'architect'
+      uses: 'operations/checklists/quality-gate.md'
+      trigger: 'after_technical_planning'
+
+    - step: 'workspace_creation_validation'
+      agent: 'orchestrator'
+      uses: 'operations/checklists/quality-gate.md'
+      trigger: 'after_workspace_creation'
+
+engineering_rules_integration:
+  rules_loading_logic:
+    primary_rules:
+      - 'framework/engineeringrules/core-foundation/memory-system.md'
+      - 'framework/engineeringrules/core-foundation/documentation-standards.md'
+      - 'framework/engineeringrules/system-operations/template-management.md'
+      - 'framework/engineeringrules/core-foundation/file-management.md'
+    contextual_rules:
+      - 'framework/engineeringrules/development/coding-standards.md'
+      - 'framework/engineeringrules/core-foundation/placement-standards.md'
+    repository_context_detection:
+      detect_from:
+        - 'framework/engineeringrules/'
+        - 'framework/templates/'
+        - 'workspace/features/'
+      load_repository_rules: auto
+
+  rule_application_points:
+    - step: 'feature_definition'
+      applicable_rules: ['framework/engineeringrules/core-foundation/documentation-standards.md', 'framework/engineeringrules/core-foundation/memory-system.md']
+      compliance_check: integrated_into_quality_gate
+      validation_method: 'PASS/CONCERNS/FAIL/WAIVED'
+    - step: 'workspace_creation'
+      applicable_rules: ['framework/engineeringrules/system-operations/template-management.md', 'framework/engineeringrules/core-foundation/file-management.md']
+      compliance_check: integrated_into_quality_gate
+      validation_method: 'PASS/CONCERNS/FAIL/WAIVED'
+
+# INTELLIGENT TASK LOADING
+task_loading_strategy:
+  automatic_tasks:
+    - task: framework/tasks/update-active-context.md
+      trigger: "After every significant step"
+      frequency: "Recurring throughout workflow"
+      purpose: "Maintain context continuity"
+    
+    - task: framework/tasks/update-project-milestone.md  
+      trigger: "After workspace creation complete"
+      frequency: "Once per feature"
+      purpose: "Record feature milestone in project memory"
+    
+    - task: framework/tasks/create-feature-checklist.md
+      trigger: "After quality gates defined"
+      frequency: "Once per feature"
+      purpose: "Generate comprehensive validation checklist"
+  
+  task_integration_points:
+    during_workflow:
+      - step: "After each major step"
+        execute: framework/tasks/update-active-context.md
+        validation: "Context updated with progress"
+      
+    post_workspace_creation:
+      - step: "After workspace files generated"
+        execute: framework/tasks/create-feature-checklist.md
+        validation: "Checklist created in feature directory"
+      
+    milestone_recording:
+      - step: "After successful workspace creation"
+        execute: framework/tasks/update-project-milestone.md
+        validation: "Project memory updated with milestone"
+
+sequence:
+  - step: feature_definition
+    agent: orchestrator
+    action: 'Interactive feature definition with user input collection and optional advanced elicitation'
+    creates: feature-definition-inputs.md
+    requires: []
+    integrated_task: framework/tasks/update-active-context.md
+    notes: |
+      Interactive user prompts for feature definition:
+      - Feature Name: Collect kebab-case name, validate uniqueness
+      - Problem Statement: What problem does this solve? (min 20 chars)
+      - Success Criteria: 2-3 measurable outcomes
+      - Feature Type: frontend/backend/fullstack/integration/framework
+      - Validate all inputs before proceeding
+      - Apply framework/engineeringrules/core-foundation/documentation-standards.md for quality standards
+      
+      ADVANCED ELICITATION INTEGRATION (Interactive Mode):
+      - After collecting basic inputs, offer elicitation for system integration discovery
+      - Recommended methods: Stakeholder Round Table, Integration Risk Analysis, System Boundary Exploration
+      - Focus on discovering: existing system dependencies, data flow impacts, authentication integration
+      - Target discovery: What system connections might we be missing for this feature?
+      
+      - SAVE OUTPUT: Store user inputs AND elicitation discoveries for template generation
+
+  - step: technical_planning
+    agent: architect
+    action: 'Guide user through technical architecture and component planning with elicitation-enhanced integration analysis'
+    creates: technical-planning-inputs.md
+    requires:
+      - feature-definition-inputs.md
+    integrated_task: framework/tasks/update-active-context.md
+    notes: |
+      Technical planning guidance:
+      - Technical Approach: High-level architecture and patterns
+      - Key Components: 3-5 main components with purposes
+      - Integration Points: APIs, databases, external services
+      - Dependencies: What this feature depends on
+      - Time Estimate: Realistic effort estimation
+      - Apply framework/engineeringrules/core-foundation/system-design-principles.md for architecture standards
+      
+      ADVANCED ELICITATION INTEGRATION (Interactive Mode):
+      - Leverage elicitation discoveries from feature definition phase
+      - Recommended methods: Agile Team Perspective Shift (Developer/QA/DevOps), Analyze Logical Flow and Dependencies
+      - Focus on: Architecture dependencies, integration complexity, end-to-end system impact
+      - Target discovery: What technical dependencies and integration complexities are we missing?
+      
+      - SAVE OUTPUT: Store technical planning AND integration analysis for workspace creation
+
+  - step: resource_planning
+    agent: product-manager
+    action: 'Collect resource and timeline planning information with elicitation-informed complexity assessment'
+    creates: resource-planning-inputs.md
+    requires:
+      - technical-planning-inputs.md
+    integrated_task: framework/tasks/update-active-context.md
+    notes: |
+      Resource planning collection:
+      - Skills Required: Technical expertise needed
+      - Risks & Mitigations: What could go wrong and how to handle
+      - Quality Gates: Which validation checkpoints to include
+      - Testing Strategy: How will this be tested
+      - Apply framework/engineeringrules/core-foundation/documentation-standards.md for comprehensive planning
+      
+      ADVANCED ELICITATION INTEGRATION (Interactive Mode):
+      - Build upon system integration discoveries from previous phases
+      - Recommended methods: Hindsight is 20/20 Reflection, Red Team vs Blue Team, Meta-Prompting Analysis
+      - Focus on: Hidden complexities, coordination requirements, integration testing needs
+      - Target discovery: What coordination and complexity factors will impact our timeline and resource estimates?
+      
+      - SAVE OUTPUT: Store resource planning AND elicitation-informed complexity assessment for quality gate setup
+
+  - step: workspace_creation
+    agent: orchestrator
+    action: 'Create organized workspace using framework/templates/'
+    creates: 
+      - workspace/features/active/{feature-name}/prd.md
+      - workspace/features/active/{feature-name}/active-context.md
+      - workspace/features/active/{feature-name}/progress.md
+      - workspace/features/active/{feature-name}/quality-gates.md
+    requires:
+      - feature-definition-inputs.md
+      - technical-planning-inputs.md
+      - resource-planning-inputs.md
+    uses: framework/templates/features/
+    integrated_tasks:
+      - framework/tasks/update-active-context.md
+    notes: |
+      Template-driven workspace creation:
+      - Create workspace/features/active/{feature-name}/ directory
+      - Generate PRD using framework/templates/features/prd.yaml pattern
+      - Create active-context using framework/templates/features/active-context.yaml
+      - Create progress tracking using framework/templates/features/progress.yaml
+      - Create quality gates using framework/templates/features/quality-gates.yaml
+      - Populate all templates with user-provided inputs
+      - Apply framework/engineeringrules/system-operations/template-management.md and framework/engineeringrules/core-foundation/file-management.md standards
+      - Execute framework/tasks/update-active-context.md to update context
+      - SAVE OUTPUT: Complete workspace with all template-based files
+
+  - step: checklist_generation
+    agent: orchestrator
+    action: 'Generate comprehensive feature validation checklist'
+    creates: workspace/features/active/{feature-name}/feature-checklist.md
+    requires:
+      - workspace/features/active/{feature-name}/prd.md
+      - workspace/features/active/{feature-name}/quality-gates.md
+    uses: framework/tasks/create-feature-checklist.md
+    integrated_task: framework/tasks/update-active-context.md
+    notes: |
+      Checklist generation execution:
+      - Execute framework/tasks/create-feature-checklist.md
+      - Analyze feature type and requirements
+      - Generate comprehensive validation checklist
+      - Include functional, technical, integration, and quality checks
+      - Save to feature workspace directory
+      - Update active context with checklist status
+      
+      - SAVE OUTPUT: Feature-specific validation checklist
+
+  - step: milestone_recording
+    agent: orchestrator
+    action: 'Record feature creation milestone in project memory'
+    updates: workspace/memory/project-memory.md
+    requires:
+      - workspace/features/active/{feature-name}/prd.md
+      - workspace/features/active/{feature-name}/feature-checklist.md
+    uses: framework/tasks/update-project-milestone.md
+    integrated_task: framework/tasks/update-active-context.md
+    notes: |
+      Milestone recording execution:
+      - Execute framework/tasks/update-project-milestone.md
+      - Record feature creation as project milestone
+      - Update entry count and pattern detection
+      - Check for pattern extraction triggers
+      - Maintain project memory integrity
+      
+      - SAVE OUTPUT: Updated project memory with milestone
+
+  - step: dependency_validation
+    agent: orchestrator
+    action: 'Validate all dependencies are properly configured and linked'
+    creates: dependency-validation-report.md
+    requires:
+      - workspace/features/active/{feature-name}/prd.md
+      - workspace/features/active/{feature-name}/active-context.md
+      - workspace/features/active/{feature-name}/progress.md
+      - workspace/features/active/{feature-name}/quality-gates.md
+      - workspace/features/active/{feature-name}/feature-checklist.md
+    uses: framework/tasks/validate-dependencies.md
+    integrated_task: framework/tasks/update-active-context.md
+    notes: |
+      Dependency validation execution:
+      - Execute framework/tasks/validate-dependencies.md for comprehensive validation
+      - Check all 8 dependency categories (config, agents, workflows, features, rules, templates, memory, links)
+      - Validate feature references and cross-dependencies
+      - Ensure all workflow references point to framework/workflows/
+      - Verify engineering rules are properly referenced
+      - Check template dependencies are satisfied
+      - Generate validation report with health score
+      - Apply quality gate based on validation results
+      
+      CRITICAL VALIDATIONS:
+      - This workflow location: framework/workflows/design-new-feature.md
+      - All agent dependencies exist and are reachable
+      - Feature workspace structure is complete
+      - Template files properly generated from framework/templates/
+      - Cross-file links are valid
+      - Memory system references are current
+      
+      - SAVE OUTPUT: Validation report in feature workspace
+
+quality_gates:
+  - gate: feature_definition_complete
+    trigger: 'after feature_definition'
+    criteria:
+      - 'Feature name is valid kebab-case and unique'
+      - 'Problem statement is clear and specific (>20 characters)'
+      - 'Success criteria are measurable and achievable'
+      - 'Feature type is appropriate for technical approach'
+    validation_method: 'PASS/CONCERNS/FAIL/WAIVED framework'
+    required_evidence:
+      - 'feature-definition-inputs.md'
+    engineering_rules_compliance:
+      rules_to_validate:
+        - 'framework/engineeringrules/core-foundation/documentation-standards.md'
+        - 'framework/engineeringrules/core-foundation/memory-system.md'
+      compliance_assessment: 'automated_with_manual_review'
+      failure_handling: 'return_to_feature_definition_with_guidance'
+
+  - gate: technical_planning_complete
+    trigger: 'after technical_planning'
+    criteria:
+      - 'Technical approach is clearly defined and realistic'
+      - 'Key components are identified with clear purposes'
+      - 'Integration points are documented and feasible'
+      - 'Dependencies are identified and available'
+    validation_method: 'PASS/CONCERNS/FAIL/WAIVED framework'
+    required_evidence:
+      - 'technical-planning-inputs.md'
+    engineering_rules_compliance:
+      rules_to_validate:
+        - 'framework/engineeringrules/core-foundation/system-design-principles.md'
+        - 'framework/engineeringrules/core-foundation/documentation-standards.md'
+      compliance_assessment: 'automated_with_manual_review'
+      failure_handling: 'return_to_technical_planning_with_guidance'
+
+  - gate: workspace_creation_complete
+    trigger: 'after workspace_creation'
+    criteria:
+      - 'All framework/templates/ used for file generation'
+      - 'Workspace directory structure follows standards'
+      - 'All template files populated with user inputs'
+      - 'Quality gates and progress tracking configured'
+    validation_method: 'PASS/CONCERNS/FAIL/WAIVED framework'
+    required_evidence:
+      - 'workspace/features/active/{feature-name}/ complete structure'
+    engineering_rules_compliance:
+      rules_to_validate:
+        - 'framework/engineeringrules/system-operations/template-management.md'
+        - 'framework/engineeringrules/core-foundation/file-management.md'
+      compliance_assessment: 'automated_with_manual_review'
+      failure_handling: 'return_to_workspace_creation_with_guidance'
+
+  - gate: checklist_generation_complete
+    trigger: 'after checklist_generation'
+    criteria:
+      - 'Feature checklist generated successfully'
+      - 'All validation categories included'
+      - 'Checklist saved to feature workspace'
+      - 'Context updated with checklist status'
+    validation_method: 'PASS/CONCERNS/FAIL/WAIVED framework'
+    required_evidence:
+      - 'workspace/features/active/{feature-name}/feature-checklist.md'
+    engineering_rules_compliance:
+      rules_to_validate:
+        - 'framework/engineeringrules/core-foundation/quality-assurance.md'
+        - 'framework/engineeringrules/core-foundation/documentation-standards.md'
+      compliance_assessment: 'automated_validation'
+      failure_handling: 'regenerate_checklist_with_corrections'
+
+  - gate: milestone_recording_complete
+    trigger: 'after milestone_recording'
+    criteria:
+      - 'Project memory updated with milestone'
+      - 'Entry count accurate'
+      - 'Pattern detection executed if triggered'
+      - 'Memory integrity maintained'
+    validation_method: 'PASS/CONCERNS/FAIL/WAIVED framework'
+    required_evidence:
+      - 'workspace/memory/project-memory.md updated'
+    engineering_rules_compliance:
+      rules_to_validate:
+        - 'framework/engineeringrules/core-foundation/memory-system.md'
+      compliance_assessment: 'automated_validation'
+      failure_handling: 'retry_milestone_recording'
+
+  - gate: dependency_validation_complete
+    trigger: 'after dependency_validation'
+    criteria:
+      - 'All dependencies validated across 8 categories'
+      - 'No critical broken dependencies detected'
+      - 'Cross-file references are valid'
+      - 'Workflow references updated to framework/workflows/'
+      - 'Dependency health score >= 90%'
+    validation_method: 'PASS/CONCERNS/FAIL/WAIVED framework'
+    required_evidence:
+      - 'dependency-validation-report.md with complete assessment'
+    engineering_rules_compliance:
+      rules_to_validate:
+        - 'framework/engineeringrules/core-foundation/file-management.md'
+        - 'framework/engineeringrules/core-foundation/memory-system.md'
+        - 'framework/engineeringrules/core-foundation/quality-assurance.md'
+      compliance_assessment: 'automated_validation_with_report'
+      failure_handling: 'document_issues_and_create_remediation_plan'
+
+decision_points:
+  - decision: feature_complexity_assessment
+    trigger: 'after feature_definition'
+    decision_criteria:
+      - 'Feature scope and complexity level'
+      - 'Time estimate and resource requirements'
+    options:
+      simple_feature:
+        condition: 'Less than 1 day effort, minimal components'
+        description: 'Streamlined planning with essential documentation'
+        next_steps:
+          - 'simplified_technical_planning'
+          - 'basic_workspace_creation'
+        agents:
+          - 'orchestrator'
+        complexity: 'reduced'
+        risk_level: 'low'
+
+      standard_feature:
+        condition: '1-7 days effort, moderate complexity'
+        description: 'Full planning workflow with comprehensive documentation'
+        next_steps:
+          - 'technical_planning'
+          - 'resource_planning'
+          - 'workspace_creation'
+        agents:
+          - 'orchestrator'
+          - 'architect'
+          - 'product-manager'
+        complexity: 'moderate'
+        risk_level: 'medium'
+
+      complex_feature:
+        condition: 'More than 1 week, multiple components, high integration'
+        description: 'Extended planning with additional architecture validation'
+        next_steps:
+          - 'technical_planning'
+          - 'architecture_review'
+          - 'resource_planning'
+          - 'risk_assessment'
+          - 'workspace_creation'
+        agents:
+          - 'orchestrator'
+          - 'architect'
+          - 'product-manager'
+        complexity: 'full'
+        risk_level: 'high'
+
+    selection_guidance: |
+      Choose based on feature complexity and effort:
+      - Simple: Single component, well-defined scope, minimal integration
+      - Standard: Multiple components, moderate integration, standard complexity
+      - Complex: Many components, significant architecture changes, high integration
+
+# ENHANCED HANDOFF PROMPTS WITH EXPLICIT CONTEXT LOCATIONS
+handoff_prompts:
+  orchestrator_to_architect:
+    from_agent: 'orchestrator'
+    to_agent: 'architect'
+    context_transfer_protocol:
+      pre_handoff_context_preparation:
+        - action: 'consolidate_feature_definition'
+          location: 'workspace/features/active/{feature-name}/active-context.md'
+          content: 'Feature definition inputs and user requirements'
+        - action: 'prepare_architecture_context'
+          location: 'workspace/features/active/{feature-name}/active-context.md'
+          content: 'Technical planning objectives and constraints'
+
+      handoff_message_with_context_locations:
+        format: |
+          **🔄 WORKFLOW AGENT HANDOFF: Orchestrator → Architect**
+
+          **📍 EXPLICIT CONTEXT LOCATIONS FOR Architect:**
+          - **Feature Definition**: feature-definition-inputs.md
+          - **Workflow State**: workspace/features/active/{feature-name}/active-context.md
+          - **Engineering Rules**: framework/engineeringrules/core-foundation/system-design-principles.md
+
+          **🎯 YOUR WORKFLOW CONTEXT:**
+          - **Workflow**: Feature Design at technical_planning step
+          - **Your Role**: Guide technical architecture and component planning
+          - **Previous Results**: Feature definition and user requirements collected
+          - **Your Deliverables**: Technical planning document with architecture approach
+          - **Next Quality Gate**: Technical planning validation
+
+          **⚡ REQUIRED ACTIONS:**
+          1. **Load Context**: Review feature definition inputs and requirements
+          2. **Execute Step**: Guide user through technical architecture planning
+          3. **Update Context**: Document technical decisions and approach
+          4. **Quality Gates**: Validate architecture against framework/engineeringrules/core-foundation/system-design-principles.md
+          5. **Prepare Handoff**: Set context for resource planning phase
+
+          **✅ CONTEXT VALIDATION CHECKLIST:**
+          - [ ] Feature definition understood and validated
+          - [ ] User requirements clear and achievable
+          - [ ] Architecture constraints identified
+          - [ ] System design principles loaded and ready to apply
+          - [ ] Ready to guide technical planning discussion
+
+conditional_routing:
+  complexity_assessment:
+    simple_path:
+      condition: 'Feature effort < 1 day, minimal integration'
+      description: 'Streamlined workflow with essential planning only'
+      agents: ['orchestrator']
+      quality_gates: ['feature_definition_complete', 'workspace_creation_complete']
+
+    standard_path:
+      condition: 'Feature effort 1-7 days, moderate complexity'
+      description: 'Full planning workflow with comprehensive documentation'
+      agents: ['orchestrator', 'architect', 'product-manager']
+      quality_gates: ['feature_definition_complete', 'technical_planning_complete', 'workspace_creation_complete']
+
+    complex_path:
+      condition: 'Feature effort > 1 week, high complexity/integration'
+      description: 'Extended planning with additional validation steps'
+      agents: ['orchestrator', 'architect', 'product-manager']
+      quality_gates: ['feature_definition_complete', 'technical_planning_complete', 'architecture_review_complete', 'workspace_creation_complete']
+      additional_steps: ['architecture_review', 'risk_assessment']
+
+flow_diagram: |
+  ```mermaid
+  graph TD
+      A[Start: Feature Creation Request] --> B[Feature Definition]
+      B --> C{Complexity Assessment}
+      
+      C -->|Simple| D[Basic Planning]
+      C -->|Standard| E[Technical Planning]
+      C -->|Complex| F[Extended Planning]
+      
+      D --> G[Workspace Creation]
+      E --> H[Resource Planning]
+      F --> I[Architecture Review]
+      
+      H --> G
+      I --> J[Risk Assessment]
+      J --> G
+      
+      G --> K{Quality Gate}
+      K -->|PASS| L[Complete Workspace]
+      K -->|FAIL| M[Fix Issues]
+      M --> G
+      
+      L --> N[Success: Feature Ready]
+      
+      style N fill:#90EE90
+      style A fill:#FFE4B5
+      style G fill:#ADD8E6
+      style K fill:#F0E68C
+  ```
+
+resource_management:
+  required_inputs:
+    - 'user_feature_requirements': 'Feature name, problem statement, success criteria from user'
+    - 'technical_preferences': 'Architecture preferences and technical constraints'
+
+  generated_artifacts:
+    - 'comprehensive_prd': 'Complete PRD using framework/templates/features/prd.yaml'
+    - 'active_context': 'Current work tracking using framework/templates/features/active-context.yaml'
+    - 'progress_tracking': 'Task breakdown using framework/templates/features/progress.yaml'
+    - 'quality_gates': 'Validation framework using framework/templates/features/quality-gates.yaml'
+    - 'feature_checklist': 'Comprehensive validation checklist using framework/tasks/create-feature-checklist.md'
+    - 'project_milestone': 'Milestone entry in workspace/memory/project-memory.md'
+
+  dependency_chain:
+    - 'Feature definition must be complete before technical planning'
+    - 'Technical planning must be validated before resource planning'
+    - 'All planning inputs required before workspace creation'
+    - 'Framework templates must be available for file generation'
+    - 'Workspace must exist before checklist generation'
+    - 'Checklist should be created before milestone recording'
+    - 'Active context updated throughout all steps'
+
+orchestration_engine:
+  execution_mode: 'interactive_with_elicitation'
+
+  automation_rules:
+    - 'Collect user inputs interactively at each planning phase'
+    - 'Validate inputs against engineering rules before proceeding'
+    - 'Use framework/templates/ for all file generation'
+    - 'Create organized workspace structure automatically'
+    - 'Apply quality gates at each major phase'
+    - 'Offer advanced elicitation at critical discovery points'
+    - 'Enable deep system integration analysis through structured methods'
+
+  interaction_modes:
+    planning:
+      description: 'Standard feature planning with guided input collection'
+      elicitation_depth: 'basic'
+      
+    interactive:
+      description: 'Enhanced planning with advanced elicitation methods for system integration discovery'
+      elicitation_depth: 'comprehensive'
+      trigger_points:
+        - 'After initial feature definition - discover missing system connections'
+        - 'During technical planning - explore integration dependencies'
+        - 'Before resource planning - identify hidden complexities'
+        - 'At workspace creation - validate complete system understanding'
+      
+    automatic:
+      description: 'AI-driven feature planning with minimal user input'
+      elicitation_depth: 'ai_analysis_only'
+
+  user_interaction_points:
+    - feature_definition: 'User provides feature name, problem, success criteria, type'
+    - advanced_elicitation_sessions: 'User engages elicitation methods for deeper system integration discovery'
+    - technical_planning: 'User describes technical approach, components, integrations'
+    - resource_planning: 'User estimates effort, identifies risks and dependencies'
+    - quality_gate_decisions: 'User approves PASS/CONCERNS/FAIL/WAIVED at each gate'
+
+  error_handling:
+    - input_validation_failure: 'Re-prompt with guidance and examples'
+    - template_generation_error: 'Fall back to manual file creation with template guidance'
+    - workspace_creation_failure: 'Check permissions, provide manual creation steps'
+    - quality_gate_failure: 'Return to previous step with specific remediation guidance'
+
+# ADVANCED ELICITATION SYSTEM FOR FEATURE CREATION
+advanced_elicitation_integration:
+  purpose: 'Solve the critical problem where humans and AI miss important system integration points during feature creation'
+  
+  target_discovery_areas:
+    system_integration_gaps:
+      - 'Existing system dependencies not initially considered'
+      - 'Data flow impacts across system boundaries'
+      - 'Authentication and authorization integration points'
+      - 'Shared resource conflicts and coordination needs'
+      - 'Cross-service communication requirements'
+      - 'Database schema and migration impacts'
+      - 'API versioning and backward compatibility'
+      - 'Monitoring and logging integration requirements'
+    
+    feature_context_expansion:
+      - 'User journey touchpoints beyond obvious interfaces'
+      - 'Administrative and operational workflow impacts'
+      - 'Performance implications on existing systems'
+      - 'Security boundary crossings and implications'
+      - 'Scalability bottlenecks and capacity planning'
+      - 'Testing strategy for integration scenarios'
+      - 'Deployment coordination with existing services'
+  
+  elicitation_trigger_points:
+    post_feature_definition:
+      context: 'User has provided basic feature requirements'
+      elicitation_focus: 'System integration discovery and missing connections'
+      recommended_methods:
+        - 'Stakeholder Round Table: Business, Technical, Operations perspectives'
+        - 'Tree of Thoughts Deep Dive: Explore integration paths simultaneously'
+        - 'Identify Potential Risks: Focus on system integration failures'
+        - 'Challenge from Critical Perspective: Question assumptions about system boundaries'
+    
+    during_technical_planning:
+      context: 'Technical approach is being defined'
+      elicitation_focus: 'Architecture dependencies and integration complexity'
+      recommended_methods:
+        - 'Agile Team Perspective Shift: Developer, QA, DevOps viewpoints'
+        - 'Analyze Logical Flow and Dependencies: End-to-end system impact'
+        - 'Persona-Pattern Hybrid: Architect + Integration Analysis'
+        - 'Self-Consistency Validation: Compare different technical approaches'
+    
+    pre_resource_planning:
+      context: 'Before estimating effort and timeline'
+      elicitation_focus: 'Hidden complexities and coordination requirements'
+      recommended_methods:
+        - 'Hindsight is 20/20 Reflection: What integration issues surprised us before?'
+        - 'Red Team vs Blue Team: Attack integration assumptions'
+        - 'Emergent Collaboration Discovery: Discover unexpected dependencies'
+        - 'Meta-Prompting Analysis: Are we asking the right integration questions?'
+
+  elicitation_execution_framework:
+    method_selection_for_feature_creation:
+      always_include_for_features:
+        - 'Stakeholder Round Table (Business/Technical/Operations perspectives)'
+        - 'Identify Potential Risks (System integration focus)'
+        - 'Tree of Thoughts Deep Dive (Multiple integration paths)'
+        
+      context_specific_for_features:
+        frontend_features:
+          - 'Agile Team Perspective: UX/Frontend/Backend/QA views'
+          - 'Challenge Critical Perspective: User journey edge cases'
+        backend_features:
+          - 'Analyze Logical Flow: Data flow and service dependencies'
+          - 'Self-Consistency Validation: API design approaches'
+        fullstack_features:
+          - 'Persona-Pattern Hybrid: Full-stack integration analysis'
+          - 'Emergent Collaboration Discovery: Cross-layer surprises'
+        integration_features:
+          - 'Red Team vs Blue Team: Security and reliability attack'
+          - 'Hindsight Reflection: Similar integration lessons'
+    
+    system_integration_discovery_prompts:
+      stakeholder_roundtable_for_features: |
+        **Business Perspective**: How does this feature affect existing user workflows, business processes, and operational procedures?
+        **Technical Perspective**: What existing systems, APIs, databases, and services will this feature interact with or depend on?
+        **Operations Perspective**: How will this feature impact deployment, monitoring, support, and maintenance of existing systems?
+        **Security Perspective**: What new attack vectors or security boundaries does this feature create or cross?
+        **Performance Perspective**: How will this feature affect system load, resource usage, and scalability of existing components?
+        
+      integration_risk_analysis: |
+        **Data Dependencies**: What existing data does this feature need? How will it affect data consistency?
+        **Service Dependencies**: Which services must be available for this feature to work? What happens if they're down?
+        **Authentication/Authorization**: How does this feature fit into existing user management and permissions?
+        **API Contracts**: What new APIs does this create? How might it break existing API consumers?
+        **Database Impact**: Does this feature require schema changes? How will migrations affect existing data?
+        **Shared Resources**: Does this feature compete with existing features for system resources?
+      
+      system_boundary_exploration: |
+        **Upstream Dependencies**: What systems or data sources does this feature depend on?
+        **Downstream Impact**: What systems or processes will be affected by this feature's outputs?
+        **Cross-Cutting Concerns**: How does this feature interact with logging, monitoring, caching, security?
+        **Integration Points**: Where does this feature connect with existing system boundaries?
+        **Failure Scenarios**: If this feature fails, what existing functionality might be impacted?
+
+adaptive_behavior:
+  context_awareness:
+    - 'Workflow complexity adapts based on feature scope assessment'
+    - 'Agent involvement scales with complexity (simple=orchestrator only, complex=full team)'
+    - 'Quality gate rigor adjusts based on feature risk level'
+    - 'Template selection adapts to feature type and requirements'
+    - 'Elicitation method selection prioritizes system integration discovery'
+    - 'Integration complexity assessment drives elicitation depth and focus'
+
+  learning_integration:
+    - 'Successful feature patterns are reinforced for similar requests'
+    - 'Failed quality gates improve validation criteria for future workflows'
+    - 'User preference patterns influence default suggestions'
+    - 'Template usage patterns optimize file generation efficiency'
+    - 'System integration discoveries from elicitation sessions improve future feature planning'
+    - 'Missed integration points are captured and used to enhance elicitation method selection'
+
+# WORKFLOW STATE PERSISTENCE & MANAGEMENT
+workflow_state_management:
+  state_persistence_points:
+    - trigger: 'workflow_initialization'
+      location: 'workspace/features/active/{feature-name}/active-context.md'
+      content: 'Workflow startup, user intent, feature creation request'
+    - trigger: 'user_input_collection'
+      location: 'workspace/features/active/{feature-name}/active-context.md'
+      content: 'All user inputs collected during planning phases'
+    - trigger: 'workspace_creation_complete'
+      location: 'workspace/features/active/{feature-name}/active-context.md'
+      content: 'Workspace creation results, template generation status'
+
+  workflow_resumption_context:
+    resumption_protocol:
+      - step: 'load_feature_state'
+        location: 'workspace/features/active/{feature-name}/active-context.md'
+        validation: 'Feature planning state and user inputs available'
+      - step: 'validate_workspace_integrity'
+        locations: 'workspace/features/active/{feature-name}/'
+        validation: 'All template-based files exist and are properly formatted'
+      - step: 'resume_or_complete'
+        method: 'Based on workspace completeness and quality gate status'
+
+nexus_integration:
+  memory_context:
+    update_points:
+      - 'After user input collection at each phase'
+      - 'Upon workspace creation completion'
+      - 'At quality gate passage or failure'
+      - 'When templates are generated from framework/templates/'
+
+  structure_compliance:
+    validation_points:
+      - 'All workspace files use framework/templates/ patterns'
+      - 'Feature organization follows workspace/features/ structure'
+      - 'Quality gates align with Nexus PASS/CONCERNS/FAIL/WAIVED framework'
+      - 'Engineering rules integration follows hierarchical loading'
+
+  template_integration:
+    framework_templates_usage:
+      - 'Always use framework/templates/features/ for workspace file generation'
+      - 'Populate templates with user-collected inputs'
+      - 'Maintain template consistency across all generated artifacts'
+      - 'Validate template compliance with engineering rules'
+```
+
+## Success Completion Message
+
+```
+🎉 Feature workspace created successfully using Nexus templates with advanced system integration analysis!
+
+Your feature '{feature-name}' is ready for development with comprehensive system understanding.
+
+📁 Workspace: workspace/features/active/{feature-name}/
+📋 PRD: Comprehensive planning document with integration discoveries (from framework/templates/features/prd.yaml)
+📊 Progress: Task breakdown with integration complexity assessment (from framework/templates/features/progress.yaml)
+🛡️ Quality: Validation checkpoints including integration testing (from framework/templates/features/quality-gates.yaml)
+⚡ Context: Current work tracking with system integration insights (from framework/templates/features/active-context.yaml)
+✅ Checklist: Feature validation checklist ready (from framework/tasks/create-feature-checklist.md)
+📌 Milestone: Feature creation recorded in project memory (via framework/tasks/update-project-milestone.md)
+
+🧠 Integration Discovery Benefits:
+✅ System dependencies identified through multi-perspective analysis
+✅ Integration risks discovered through structured elicitation
+✅ Hidden complexities uncovered through advanced techniques
+✅ Cross-system impacts analyzed through stakeholder perspectives
+✅ Coordination requirements captured through collaborative analysis
+
+🚀 Next Steps:
+1. Review your PRD with enhanced integration understanding
+2. Use the generated feature checklist to track validation points
+3. Start with your first planned component, considering discovered dependencies
+4. Update progress.md as you work, noting integration milestones
+5. Use quality gates to validate both feature and integration requirements
+6. Context automatically maintained via integrated update tasks
+
+💡 Enhanced Tips:
+- Type 'work on {feature-name}' to switch to this feature with full integration context
+- Active context automatically updated throughout workflow via integrated tasks
+- Use feature checklist to ensure comprehensive validation
+- Project milestones automatically recorded in memory system
+- All files follow framework/templates/ patterns enhanced with elicitation insights
+- Run quality gates with focus on integration validation
+- Leverage discovered system connections for smoother development
+
+✅ Feature planning enhanced through advanced elicitation for superior system integration!
+```

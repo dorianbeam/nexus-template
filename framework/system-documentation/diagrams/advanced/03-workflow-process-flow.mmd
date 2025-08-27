@@ -1,0 +1,72 @@
+flowchart TD
+    %% Workflow Entry Points
+    User[User Request] --> O[🎼 Orchestrator]
+    O --> WorkflowSelect{Select Workflow Type}
+    
+    %% Greenfield Workflows
+    WorkflowSelect -->|New Development| Greenfield[Greenfield Workflows]
+    
+    Greenfield --> FSG[🚀 Fullstack Development<br/>Complete application development]
+    Greenfield --> SG[⚙️ Service Development<br/>Backend service development] 
+    Greenfield --> UIG[🎨 UI Development<br/>Frontend/UI development]
+    Greenfield --> MG[📱 Mobile Development<br/>Mobile application development]
+    
+    %% Brownfield Workflows  
+    WorkflowSelect -->|Enhancement| Brownfield[Brownfield Workflows]
+    Brownfield --> FSE[🔧 Fullstack Enhancement<br/>Enhance existing applications]
+    
+    %% Workflow Execution Process
+    FSG --> WEP[Workflow Execution Process]
+    SG --> WEP
+    UIG --> WEP
+    MG --> WEP
+    FSE --> WEP
+    
+    %% Execution Steps
+    WEP --> Step1[1. Context Loading<br/>Load project & feature context]
+    Step1 --> Step2[2. Agent Assignment<br/>Route to appropriate agents]
+    Step2 --> Step3[3. Quality Gates<br/>Validation checkpoints]
+    Step3 --> Step4[4. Progress Tracking<br/>Update memory & status]
+    Step4 --> Step5[5. Completion<br/>Deliverables & handoff]
+    
+    %% Agent Integration
+    Step2 --> AgentPool[Available Agents]
+    AgentPool --> PM[👔 Product Manager]
+    AgentPool --> Arch[🏗️ Architect]  
+    AgentPool --> Dev[💻 Developer]
+    AgentPool --> QA[🧪 Quality Assurance]
+    AgentPool --> UX[🎨 UX Expert]
+    AgentPool --> SM[📊 Scrum Master]
+    AgentPool --> PO[📋 Product Owner]
+    AgentPool --> Ana[📊 Analyst]
+    
+    %% Context Integration
+    Step1 --> Context[Context Sources]
+    Context --> TopLevel[Top-Level Context<br/>project-brief.md<br/>product-context.md<br/>system-architecture.md<br/>tech-stack.md<br/>development-workflow.md<br/>key-learnings.md]
+    Context --> FeatureLevel[Feature Context<br/>prd.md<br/>progress.md<br/>active-context.md<br/>test-results.md]
+    
+    %% Validation Integration
+    Step3 --> Validation[Validation System]
+    Validation --> Checklists[📋 Checklists<br/>change-navigation-checklist.md]
+    Validation --> EngineeringRules[📐 Engineering Rules<br/>context-map.md<br/>memory-rules.md]
+    
+    %% Memory Updates
+    Step4 --> MemoryUpdate[Memory Updates]
+    MemoryUpdate --> ProgressMem[.memory/progress/]
+    MemoryUpdate --> FeatureMem[.memory/features/]
+    MemoryUpdate --> ActiveMem[.memory/active-context.md]
+    
+    %% Styling
+    classDef orchestrator fill:#4A90E2,stroke:#2E5C8A,stroke-width:3px,color:#fff
+    classDef workflow fill:#F5A623,stroke:#D1890B,stroke-width:2px,color:#fff
+    classDef process fill:#9013FE,stroke:#6A0DAD,stroke-width:2px,color:#fff
+    classDef agent fill:#7ED321,stroke:#5BA817,stroke-width:2px,color:#fff
+    classDef context fill:#50E3C2,stroke:#3CBEA0,stroke-width:2px,color:#000
+    classDef validation fill:#FF6B6B,stroke:#E55555,stroke-width:2px,color:#fff
+    
+    class O orchestrator
+    class FSG,SG,UIG,MG,FSE,Greenfield,Brownfield workflow
+    class WEP,Step1,Step2,Step3,Step4,Step5 process
+    class PM,Arch,Dev,QA,UX,SM,PO,Ana,AgentPool agent
+    class Context,TopLevel,FeatureLevel,MemoryUpdate,ProgressMem,FeatureMem,ActiveMem context
+    class Validation,Checklists,EngineeringRules validation
